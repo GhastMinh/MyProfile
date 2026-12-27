@@ -3,116 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minh Phạm (Novaris)</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Hồ sơ cá nhân</title>
 <style>
-:root{--bg:#0f0c24;--glass:#ffffff12;--line:#ffffff26;--text:#f2efff;--mute:#bbb4dd;--a:#7c5cff;--b:#00b3c4;--c:#ff7ab6}
-:root.light{--bg:#eceaf8;--glass:#ffffff8c;--line:#ffffffd0;--text:#201a3d;--mute:#5d567f}
+:root{--bg:#121214;--card:#1c1c20;--line:#33333a;--text:#f4f4f5;--mute:#a1a1aa;--o:#ff914d}
+:root.light{--bg:#f4f1ee;--card:#fff;--line:#e2ddd8;--text:#1c1917;--mute:#6b645e;--o:#c2540a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 15%,var(--a),transparent 45%),radial-gradient(circle at 90% 30%,var(--b),transparent 40%),radial-gradient(circle at 50% 100%,var(--c),transparent 45%);opacity:.45}
-main{display:grid;gap:16px;max-width:480px;margin:auto;padding:64px 16px 24px}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:20px}
-.col{display:grid;gap:16px;align-content:start;min-width:0}
-.profile{text-align:center;padding:0;overflow:hidden}
-.cover{height:130px;background:linear-gradient(120deg,var(--a),var(--b))}
-.cover img{width:100%;height:100%;object-fit:cover}
-.avatar{position:relative;width:116px;height:116px;margin:-58px auto 0;border-radius:50%;border:4px solid var(--line);background:var(--a);color:#fff;display:grid;place-items:center;font-size:2.2rem;font-weight:700;overflow:hidden}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+nav{position:fixed;left:20px;top:40px;bottom:40px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:32px;padding-top:20px}
+nav a{color:var(--mute);text-decoration:none;font-size:13px}
+nav a::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin:0 8px 0 -7px}
+nav a.on{color:var(--text)}nav a.on::before{background:var(--o)}
+main{max-width:1100px;margin:auto;padding:56px 20px 40px 180px}
+section{scroll-margin-top:56px;margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;min-width:0;overflow-wrap:anywhere}
+#info{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.me{padding:0;overflow:hidden;position:relative}
+.cover{height:150px;background:#3a3a44 center/cover url(cover.jpg)}
+.avatar{position:relative;width:112px;height:112px;margin:-56px 0 0 24px;border-radius:28px;transform:rotate(-5deg);background:var(--o);color:#1c1917;display:grid;place-items:center;font-size:2rem;font-weight:700;overflow:hidden}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.info{padding:12px 20px 22px}
-h1{font-size:1.7rem;line-height:1.3}
-h2{font-size:1.05rem;margin-bottom:10px}
+.body{padding:14px 24px 24px}
+h1{font-size:1.5rem;line-height:1.3}h2{font-size:1.05rem;margin-bottom:10px}
 .mute{color:var(--mute)}
-.motto{margin:10px 0;font-weight:500}
-ul{list-style:none;display:grid;gap:10px}
-.links a,#theme{display:block;text-align:center;text-decoration:none;color:var(--text);background:var(--glass);border:1px solid var(--line);border-radius:99px;cursor:pointer}
-.links a{padding:14px;font-weight:500;transition:transform .15s}
-.links a:hover{transform:translateY(-2px);border-color:var(--a)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-.games{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
-.games li{display:grid;place-items:center;text-align:center;min-height:72px;border:1px solid var(--line);border-radius:14px;padding:8px;font-weight:500}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
-.photos:empty::after{content:"Chưa có ảnh nào.";color:var(--mute);grid-column:1/-1}
-#theme{position:fixed;top:12px;right:12px;z-index:2;padding:8px 16px;font:inherit;font-size:.9rem;backdrop-filter:blur(12px)}
-@media(min-width:820px){
-  main{max-width:1000px;grid-template-columns:360px 1fr;align-items:start}
-  .side{position:sticky;top:64px}
+.right{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{background:var(--o);color:#1c1917;border-radius:99px;padding:4px 14px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--text);text-decoration:none;display:block}
+a.item:hover{border-color:var(--o)}
+button,.btn{font:inherit;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none;text-align:center}
+.btn{display:block;background:#38b6ff;color:#06283d;border:0}
+#heart{position:absolute;top:12px;right:12px;color:#ff4d4d}
+#theme{position:fixed;top:12px;right:12px;z-index:3}
+#photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+#photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+@media(max-width:860px){
+ nav{position:sticky;top:0;left:0;z-index:2;flex-direction:row;gap:16px;overflow-x:auto;background:var(--bg);border:0;padding:14px 16px}
+ nav a{white-space:nowrap}nav a::before{display:none}nav a.on{color:var(--o)}
+ main{padding:8px 16px 40px}#info{grid-template-columns:1fr}#theme{top:auto;bottom:12px}
 }
+@media(max-width:520px){.right{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<button id="theme" type="button"></button>
+<nav><a href="#info">Thông tin</a><a href="#skill">Kỹ năng</a><a href="#project">Dự án</a><a href="#album">Ảnh</a></nav>
+<button id="theme" type="button">Sáng / Tối</button>
 <main>
-  <div class="col side">
-    <header class="glass profile">
-      <div class="cover"><img src="cover.jpg" alt="" onerror="this.remove()"></div>
-      <div class="avatar">MP<img src="avatar.jpg" alt="Ảnh đại diện" onerror="this.remove()"></div>
-      <div class="info">
-        <h1>Minh Phạm</h1>
-        <p class="mute">Novaris · Hải Phòng</p>
-        <p class="motto">Quy tắc sinh ra là để phá vỡ</p>
-        <p class="mute">Tò mò về công nghệ</p>
-      </div>
-    </header>
+ <section id="info">
+  <div class="card me">
+   <div class="cover"></div>
+   <button id="heart" type="button"></button>
+   <div class="avatar"><span>MP</span><img src="avatar.jpg" alt="Ảnh đại diện" onerror="this.remove()"></div>
+   <div class="body">
+    <h1 id="title"></h1><p class="mute" id="handle"></p>
+    <p>Họ tên: <span id="fullname"></span></p>
+    <p>Email: <a id="mail" style="color:var(--o)"></a></p>
+    <p>Sở thích:</p><div class="chips" id="hobbies"></div>
+    <a class="btn" id="feedback">Góp ý</a>
+   </div>
   </div>
-
-  <div class="col">
-    <nav aria-label="Liên kết"><ul class="links" id="links"></ul></nav>
-    <section class="glass">
-      <h2>Game hay chơi</h2>
-      <ul class="games"><li>Minecraft</li><li>Roblox</li><li>Liên Quân Mobile</li></ul>
-    </section>
-    <section class="glass">
-      <h2>Dự án</h2>
-      <p class="mute">Sẽ cập nhật trong tương lai.</p>
-    </section>
-    <section class="glass">
-      <h2>Ảnh</h2>
-      <div class="photos" id="photos"></div>
-    </section>
+  <div class="right">
+   <div class="card"><h2>Giới thiệu</h2><p id="intro"></p><p class="mute" id="motto"></p></div>
+   <div class="card"><h2>Game hay chơi</h2><div class="list" id="games" style="grid-template-columns:1fr"></div></div>
+   <div class="card wide"><h2>Mạng xã hội</h2><div class="list" id="socials"></div></div>
   </div>
+ </section>
+ <section class="card" id="skill"><h2>Kỹ năng</h2><div class="chips" id="skills"></div></section>
+ <section class="card" id="project"><h2>Dự án</h2><div class="list" id="projects"></div></section>
+ <section class="card" id="album"><h2>Ảnh</h2><div id="photos"></div></section>
 </main>
-
+<script src="data.js"></script>
 <script>
-/* ===== BẠN TỰ THÊM LINK Ở ĐÂY =====
-   Mỗi link một dòng: ["Tên hiện ra", "địa chỉ"],          */
-const LINKS = [
-  ["GitHub", "https://github.com/GhastMinh"],
-  ["Gửi email cho mình", "mailto:pvminh927@gmail.com"],
-  // ["Facebook", "https://facebook.com/ten-cua-ban"],
-  // ["TikTok", "https://tiktok.com/@ten-cua-ban"],
-];
+const P = window.PROFILE, $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+const safe = u => /^(https?:|mailto:)/i.test(u || "");
+const empty = box => { if (!box.children.length) box.append(el("p", "Sẽ cập nhật.", "mute")); };
+const store = { get(k){ try { return localStorage.getItem(k) } catch(e) { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch(e) {} } };
 
-/* Thêm ảnh: chép ảnh vào cùng thư mục rồi ghi tên file vào đây */
-const PHOTOS = ["anh1.jpg", "anh2.jpg", "anh3.jpg"];
+document.title = P.name + " (" + P.nick + ")";
+$("title").textContent = P.name + " - " + P.nick;
+$("handle").textContent = "@" + P.handle;
+for (const k of ["fullname", "intro", "motto"]) $(k).textContent = P[k];
+$("mail").textContent = P.email;
+$("mail").href = "mailto:" + P.email;
+$("feedback").href = "mailto:" + P.email + "?subject=" + encodeURIComponent("Góp ý cho " + P.nick);
 
-for (const [name, url] of LINKS) {
-  const li = document.createElement("li");
-  const a = document.createElement("a");
-  a.textContent = name; a.href = url;
-  if (url.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
-  li.append(a);
-  document.getElementById("links").append(li);
+for (const id of ["hobbies", "skills", "games"]) {
+  for (const t of P[id]) $(id).append(el(id === "games" ? "div" : "span", t, id === "games" ? "item" : ""));
+  empty($(id));
 }
-for (const file of PHOTOS) {
-  const img = new Image();
-  img.alt = "Ảnh của Novaris";
-  img.onerror = () => img.remove();
-  img.src = file;
-  document.getElementById("photos").append(img);
+function card(title, url, desc) {
+  const e = el(safe(url) ? "a" : "div", "", "item");
+  e.append(el("b", title));
+  if (desc) e.append(el("p", desc, "mute"));
+  if (safe(url)) { e.href = url; e.target = "_blank"; e.rel = "noopener"; }
+  return e;
 }
+for (const [n, u] of P.socials) $("socials").append(card(n, u));
+for (const [n, d, u] of P.projects) $("projects").append(card(n, u, d));
+for (const f of P.photos) { const i = new Image(); i.src = f; i.alt = "Ảnh"; i.onerror = () => i.remove(); $("photos").append(i); }
+empty($("socials")); empty($("projects")); empty($("photos"));
 
-const btn = document.getElementById("theme");
-function setTheme(light) {
-  document.documentElement.classList.toggle("light", light);
-  btn.textContent = light ? "Chế độ tối" : "Chế độ sáng";
-  try { localStorage.setItem("light", light ? "1" : "0"); } catch (e) {}
-}
-let saved = false;
-try { saved = localStorage.getItem("light") === "1"; } catch (e) {}
-setTheme(saved);
-btn.onclick = () => setTheme(!document.documentElement.classList.contains("light"));
+let liked = store.get("liked") === "1";
+const paint = () => $("heart").textContent = (liked ? "♥ " : "♡ ") + (liked ? 1 : 0);
+$("heart").onclick = () => { liked = !liked; store.set("liked", liked ? "1" : "0"); paint(); };
+paint();
+
+const root = document.documentElement;
+root.classList.toggle("light", store.get("light") === "1");
+$("theme").onclick = () => store.set("light", root.classList.toggle("light") ? "1" : "0");
+
+const links = [...document.querySelectorAll("nav a")];
+const mark = () => {
+  let cur = "info";
+  for (const s of document.querySelectorAll("section")) if (s.getBoundingClientRect().top < innerHeight / 3) cur = s.id;
+  if (innerHeight + scrollY >= document.body.scrollHeight - 2) cur = "album";
+  links.forEach(a => a.classList.toggle("on", a.hash === "#" + cur));
+};
+addEventListener("scroll", mark); mark();
 </script>
 </body>
 </html>
