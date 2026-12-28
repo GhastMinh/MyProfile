@@ -28,15 +28,15 @@ window.PROFILE = {
   ]
  ],
  "photos": [
-  "anh-1798385453465-0.jpg",
-  "anh-1798385455806-1.jpg",
-  "anh-1798385458467-2.jpg",
-  "anh-1798385461158-3.jpg",
-  "anh-1798385463340-4.jpg",
-  "anh-1798385466338-5.jpg",
-  "anh-1798385468905-6.jpg",
-  "anh-1798385471768-7.jpg",
-  "anh-1798385474480-8.jpg",
-  "anh-1798385477937-9.jpg"
+  "images/anh-1798385453465-0.jpg",
+  "images/anh-1798385455806-1.jpg",
+  "images/anh-1798385458467-2.jpg",
+  "images/anh-1798385461158-3.jpg",
+  "images/anh-1798385463340-4.jpg",
+  "images/anh-1798385466338-5.jpg",
+  "images/anh-1798385468905-6.jpg",
+  "images/anh-1798385471768-7.jpg",
+  "images/anh-1798385474480-8.jpg",
+  "images/anh-1798385477937-9.jpg"
  ]
 };

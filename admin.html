@@ -37,7 +37,7 @@ button{margin-top:16px;background:#ff914d;color:#1c1917;border:0;cursor:pointer;
  <label>Ảnh đại diện<input type="file" id="avatar" accept="image/*"></label>
  <label>Ảnh bìa<input type="file" id="cover" accept="image/*"></label>
  <label>Thêm ảnh vào album<input type="file" id="album" accept="image/*" multiple></label>
- <button id="save" type="button">Lưu</button>
+ <div id="del"></div><button id="save" type="button">Lưu</button>
 </div>
 <p id="msg" aria-live="polite"></p>
 
@@ -77,6 +77,27 @@ async function upload(path, content) {
   return gh(path, { message: "Cập nhật " + path, content, sha: old });
 }
 
+function renderDel() {
+  $("del").replaceChildren(...data.photos.map(p => {
+    const box = document.createElement("div"), img = new Image(), btn = document.createElement("button");
+    img.src = p; img.width = 100; btn.type = "button"; btn.textContent = "Xo\u00e1 \u1ea3nh n\u00e0y";
+    btn.onclick = () => removePhoto(p);
+    box.append(img, btn); return box;
+  }));
+}
+async function removePhoto(p) {
+  if (!confirm("Xo\u00e1 \u1ea3nh n\u00e0y?")) return;
+  try {
+    const next = { ...data, photos: data.photos.filter(x => x !== p) };
+    const text = "window.PROFILE = " + JSON.stringify(next, null, 1) + ";\n";
+    const res = await gh("data.js", { message: "Xoa anh khoi album", content: toB64(new TextEncoder().encode(text)), sha });
+    sha = res.content.sha; data = next; renderDel();
+    const old = await gh(p);
+    const r = await fetch(API + p, { method: "DELETE", headers: { Authorization: "Bearer " + $("token").value.trim() }, body: JSON.stringify({ message: "Xoa " + p, sha: old.sha, branch: "main" }) });
+    if (!r.ok) throw new Error("GitHub " + r.status);
+    say("\u0110\u00e3 xo\u00e1.");
+  } catch (e) { say(e.message); }
+}
 $("load").onclick = async () => {
   try {
     say("Đang tải...");
@@ -88,7 +109,7 @@ $("load").onclick = async () => {
     LISTS.forEach(k => $(k).value = data[k].join(", "));
     $("socials").value = data.socials.map(r => r.join(" | ")).join("\n");
     $("projects").value = data.projects.map(r => r.join(" | ")).join("\n");
-    $("form").style.display = "block";
+    $("form").style.display = "block"; renderDel();
     say("Đã tải. Sửa xong thì bấm Lưu.");
   } catch (e) { say(e.message); }
 };
@@ -102,17 +123,17 @@ $("save").onclick = async () => {
     data.socials = rows("socials");
     data.projects = rows("projects").map(r => [r[0], r[1] || "", r[2] || ""]);
     for (const [id, max] of [["avatar", 500], ["cover", 1400]])
-      if ($(id).files[0]) { await upload(id + ".jpg", await shrink($(id).files[0], max)); $(id).value = ""; }
+      if ($(id).files[0]) { await upload("images/" + id + ".jpg", await shrink($(id).files[0], max)); $(id).value = ""; }
     let i = 0;
     for (const f of $("album").files) {
-      const path = "anh-" + Date.now() + "-" + i++ + ".jpg";
+      const path = "images/anh-" + Date.now() + "-" + i++ + ".jpg";
       await upload(path, await shrink(f, 1200));
       data.photos.push(path);
     }
     $("album").value = "";
     const text = "window.PROFILE = " + JSON.stringify(data, null, 1) + ";\n";
     const res = await gh("data.js", { message: "Cập nhật thông tin", content: toB64(new TextEncoder().encode(text)), sha });
-    sha = res.content.sha;
+    sha = res.content.sha; renderDel();
     say("Đã lưu. Đợi vài phút rồi tải lại trang.");
   } catch (e) { say(e.message); }
   $("save").disabled = false;
