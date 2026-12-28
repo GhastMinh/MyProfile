@@ -138,6 +138,11 @@ function card(title, url, desc) {
   e.append(el("b", title));
   if (desc) e.append(el("p", desc, "mute"));
   if (safe(url)) { e.href = url; e.target = "_blank"; e.rel = "noopener"; }
+  // Android: mở thẳng app Facebook, chưa cài thì mở web
+  if (/Android/i.test(navigator.userAgent) && /^https:\/\/(www\.|m\.)?facebook\.com\//i.test(url)) {
+    e.href = "intent://" + url.slice(8) + "#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+    e.removeAttribute("target");
+  }
   return e;
 }
 for (const [n, u] of P.socials) $("socials").append(card(n, u));
