@@ -37,6 +37,15 @@ button,.btn{font:inherit;cursor:pointer;background:var(--card);color:var(--text)
 #theme{position:fixed;top:12px;right:12px;z-index:3}
 #photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 #photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.btn{width:100%}
+dialog{margin:auto;width:min(420px,calc(100% - 32px));background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog label{display:block;margin-bottom:12px}
+dialog input,dialog textarea{display:block;width:100%;margin-top:4px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+dialog textarea{resize:vertical}
+.actions{display:flex;justify-content:flex-end;gap:8px}
+#send{background:var(--o);color:#1c1917;border-color:var(--o)}
+#status{min-height:1.6em;margin-bottom:8px}
 @media(max-width:860px){
  nav{position:sticky;top:0;left:0;z-index:2;flex-direction:row;gap:16px;overflow-x:auto;background:var(--bg);border:0;padding:14px 16px}
  nav a{white-space:nowrap}nav a::before{display:none}nav a.on{color:var(--o)}
@@ -59,7 +68,7 @@ button,.btn{font:inherit;cursor:pointer;background:var(--card);color:var(--text)
     <p>Họ tên: <span id="fullname"></span></p>
     <p>Email: <a id="mail" style="color:var(--o)"></a></p>
     <p>Sở thích:</p><div class="chips" id="hobbies"></div>
-    <a class="btn" id="feedback">Góp ý</a>
+    <button class="btn" id="feedback" type="button">Góp ý</button>
    </div>
   </div>
   <div class="right">
@@ -72,6 +81,16 @@ button,.btn{font:inherit;cursor:pointer;background:var(--card);color:var(--text)
  <section class="card" id="project"><h2>Dự án</h2><div class="list" id="projects"></div></section>
  <section class="card" id="album"><h2>Ảnh</h2><div id="photos"></div></section>
 </main>
+<dialog id="fb" aria-labelledby="fbTitle">
+ <form id="fbForm">
+  <h2 id="fbTitle">Góp ý</h2>
+  <label>Tên<input name="name" required maxlength="80" autocomplete="name"></label>
+  <label>Góp ý<textarea name="message" required maxlength="2000" rows="5"></textarea></label>
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+  <p class="mute" id="status" role="status"></p>
+  <div class="actions"><button type="button" id="close">Đóng</button><button id="send" type="submit">Gửi góp ý</button></div>
+ </form>
+</dialog>
 <script src="data.js"></script>
 <script>
 const P = window.PROFILE, $ = id => document.getElementById(id);
@@ -86,7 +105,28 @@ $("handle").textContent = "@" + P.handle;
 for (const k of ["fullname", "intro", "motto"]) $(k).textContent = P[k];
 $("mail").textContent = P.email;
 $("mail").href = "mailto:" + P.email;
-$("feedback").href = "mailto:" + P.email + "?subject=" + encodeURIComponent("Góp ý cho " + P.nick);
+$("feedback").onclick = () => { $("status").textContent = ""; $("fb").showModal(); };
+$("close").onclick = () => $("fb").close();
+$("fbForm").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target;
+  $("send").disabled = true;
+  $("status").textContent = "Đang gửi…";
+  try {
+    const data = Object.fromEntries(new FormData(form));
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ ...data, access_key: "4de63669-7524-4d8a-a7d2-f3ba2bd136ed", subject: "Góp ý cho " + P.nick })
+    });
+    if (!(await res.json()).success) throw new Error();
+    form.reset();
+    $("status").textContent = "Đã gửi góp ý. Cảm ơn bạn!";
+  } catch (err) {
+    $("status").textContent = "Chưa gửi được. Kiểm tra mạng rồi thử lại.";
+  }
+  $("send").disabled = false;
+};
 
 for (const id of ["hobbies", "skills", "games"]) {
   for (const t of P[id]) $(id).append(el(id === "games" ? "div" : "span", t, id === "games" ? "item" : ""));
